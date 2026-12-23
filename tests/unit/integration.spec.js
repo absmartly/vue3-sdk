@@ -86,10 +86,7 @@ describe("Integration Tests", () => {
 		});
 
 		it("should render multiple Treatment components independently", () => {
-			mockTreatment
-				.mockReturnValueOnce(0)
-				.mockReturnValueOnce(1)
-				.mockReturnValueOnce(2);
+			mockTreatment.mockReturnValueOnce(0).mockReturnValueOnce(1).mockReturnValueOnce(2);
 
 			const App = defineComponent({
 				template: `

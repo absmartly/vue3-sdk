@@ -86,9 +86,7 @@ describe("useABSmartly", () => {
 
 		expect(() => {
 			mount(TestComponent);
-		}).toThrow(
-			"useABSmartly() requires the ABSmartlyVue plugin to be installed."
-		);
+		}).toThrow("useABSmartly() requires the ABSmartlyVue plugin to be installed.");
 		warnSpy.mockRestore();
 	});
 
@@ -352,7 +350,9 @@ describe("useABSmartly", () => {
 
 			expect(result.failed.value).toBe(true);
 			expect(result.ready.value).toBe(true);
-			expect(consoleErrorSpy).toHaveBeenCalledWith("ABsmartly context failed to initialize; see the SDK event logger for details.");
+			expect(consoleErrorSpy).toHaveBeenCalledWith(
+				"ABsmartly context failed to initialize; see the SDK event logger for details."
+			);
 
 			consoleErrorSpy.mockRestore();
 		});
