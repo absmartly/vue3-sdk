@@ -116,14 +116,12 @@ jobs:
           npm pack --dry-run --ignore-scripts
           echo "Dry run: would run: npm publish --provenance --access public --ignore-scripts ${TAG_ARGS}"
 
+      # OIDC only, no token fallback: a misconfigured trusted publisher must
+      # fail here rather than silently publish with a long-lived token.
       - name: Publish to npm
         if: env.DRY_RUN != 'true'
         env:
           TAG_ARGS: ${{ steps.version.outputs.tag_args }}
-          # Fallback only: npm uses the OIDC trusted publisher first and falls
-          # back to this token if OIDC is unavailable. Remove once trusted
-          # publishing is confirmed working.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           # shellcheck disable=SC2086
           npm publish --provenance --access public --ignore-scripts $TAG_ARGS
