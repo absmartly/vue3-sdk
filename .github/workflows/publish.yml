@@ -56,7 +56,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          node-version: "24"
+          node-version-file: ".nvmrc"
           registry-url: "https://registry.npmjs.org"
           # No dependency cache in the release job: caches are writable by
           # any branch's CI run and would feed into the published build.

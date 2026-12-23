@@ -12,9 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npm test -- --runInBand
       - run: npm run lint
       - run: npm run build
+      # `npm run build` runs `prettier --write` and lint auto-fixes; the Publish
+      # workflow fails on a dirty tree, so catch it here first.
+      - run: git diff --exit-code
+      - run: .github/scripts/resolve-publish.test.sh
