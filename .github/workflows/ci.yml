@@ -9,12 +9,18 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
-          node-version: 20
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npm test -- --runInBand
       - run: npm run lint
       - run: npm run build
+      # `npm run build` runs `prettier --write` and lint auto-fixes; the Publish
+      # workflow fails on a dirty tree, so catch it here first.
+      - run: git diff --exit-code
+      - run: .github/scripts/resolve-publish.test.sh

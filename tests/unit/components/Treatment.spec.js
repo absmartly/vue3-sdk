@@ -641,7 +641,9 @@ describe("Treatment.vue", () => {
 			await wrapper.vm.$nextTick();
 
 			expect(wrapper.vm.failed).toBe(true);
-			expect(consoleErrorSpy).toHaveBeenCalledWith("ABsmartly context failed to initialize; see the SDK event logger for details.");
+			expect(consoleErrorSpy).toHaveBeenCalledWith(
+				"ABsmartly context failed to initialize; see the SDK event logger for details."
+			);
 
 			consoleErrorSpy.mockRestore();
 		});
