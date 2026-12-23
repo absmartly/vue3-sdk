@@ -5,8 +5,9 @@ name: Publish
 # and the `npm` environment; renaming either breaks publishing.
 #
 # Release: bump "version" in package.json on main, then tag the merged commit
-# on main, e.g. `git fetch origin main && git tag v1.0.2 origin/main &&
-# git push origin v1.0.2` (see CONTRIBUTING.md).
+# on main and push the tag to absmartly/vue3-sdk (not a fork), e.g. with an
+# `upstream` remote: `git fetch upstream main && git tag v1.0.2 upstream/main &&
+# git push upstream v1.0.2` (see CONTRIBUTING.md).
 # Rehearsal: run this workflow manually with dry_run=true (the default); it runs
 # every step except the actual publish.
 
